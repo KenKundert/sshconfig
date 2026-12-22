@@ -49,7 +49,7 @@ class Settings:
     def __init__(self, cmdline):
         self.settings = {}
         self.settings = dict()
-        self.config_dir = to_path(CONFIG_DIR)
+        self.config_dir = CONFIG_DIR
         self.read_confs()
         self.set_network(cmdline["--network"])
         self.set_proxy(cmdline["--proxy"])
@@ -60,7 +60,7 @@ class Settings:
     def read_confs(self):
         # read the .conf files in our config directory (except for hosts.conf)
         for name in "ssh networks locations proxies local".split():
-            conf_file = to_path(CONFIG_DIR, name + ".conf")
+            conf_file = CONFIG_DIR / f"{name}.conf"
             if conf_file.exists():
                 settings = PythonFile(conf_file).run()
                 overlap = settings.keys() & self.settings.keys()
@@ -99,7 +99,7 @@ class Settings:
     # must be read after port, location, and proxy choices are made
     def read_hosts(self):
         set_network_name(self.primary_network.name())
-        conf_file = to_path(CONFIG_DIR, "hosts.conf")
+        conf_file = CONFIG_DIR / "hosts.conf"
         narrate("reading:", conf_file)
         PythonFile(conf_file).run()
 

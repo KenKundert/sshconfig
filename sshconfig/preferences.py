@@ -19,6 +19,7 @@
 # Imports {{{1
 from inform import dedent
 from appdirs import user_config_dir, user_data_dir
+from shlib import to_path
 
 # Preferences {{{1
 # Program defaults {{{2
@@ -44,10 +45,10 @@ def fold(level):
 
 
 # Paths {{{2
-CONFIG_DIR = user_config_dir(PROGRAM_NAME)
-DATA_DIR = user_data_dir(PROGRAM_NAME)
-LOG_FILE = "sshconfig.log"
-SSH_CONFIG_FILE = "~/.ssh/config"
+CONFIG_DIR = to_path(user_config_dir(PROGRAM_NAME))
+DATA_DIR = to_path(user_data_dir(PROGRAM_NAME))
+LOG_FILE = to_path("sshconfig.log")
+SSH_CONFIG_FILE = to_path("~/.ssh/config")
 
 # Config file components {{{2
 SSH_HEADER = dedent(

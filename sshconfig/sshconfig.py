@@ -237,8 +237,8 @@ class Ports:
         if is_str(ports):
             ports = ports.replace(',', ' ').split()
         ports = ports or []
-        ports = [int(port) for port in ports]
         try:
+            ports = [int(port) for port in ports]
             self.available_ports = [
                 port
                 for port in ports

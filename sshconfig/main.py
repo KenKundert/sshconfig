@@ -67,9 +67,9 @@ def main():
     with Inform(notify_if_no_tty=True, version=version) as inform:
         try:
             # assure config and log directories exist
-            to_path(CONFIG_DIR).mkdir(parents=True, exist_ok=True)
-            to_path(DATA_DIR).mkdir(parents=True, exist_ok=True)
-            inform.set_logfile(to_path(DATA_DIR, LOG_FILE))
+            CONFIG_DIR.mkdir(parents=True, exist_ok=True)
+            DATA_DIR.mkdir(parents=True, exist_ok=True)
+            inform.set_logfile(DATA_DIR / LOG_FILE)
 
             # read command line
             cmdline = docopt(synopsis, options_first=True, version=version)
